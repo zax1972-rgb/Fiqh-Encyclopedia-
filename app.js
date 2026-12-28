@@ -124,8 +124,8 @@ function home(){
  <p>${one(`${num(n)} issues compared, and ${num(k)} passages from ${B.length} books. Tap an arch to show or hide that school.`,`${num(n)} مسألة مقارنة، و${num(k)} نصًا من ${B.length} كتابًا. اضغط على المحراب لإظهار المذهب أو إخفائه.`)}</p><div class="ctas"><a class="cta" href="#contents">${svg(LS)}${lab('conts')}</a></div></div>
  <section id="inst" class="inst"></section>
  <div class="lanetip"><span class="med">${svg(BK)}</span><div>${ar()?'':"<p><b>Press any Arabic word</b> in a passage to see its meaning in Lane's Lexicon. In titles and links, press and hold.</p>"}${st.lang==='en'?'':'<p lang="ar"><b>اضغط على أي كلمة عربية</b> في النصوص لترى معناها في معجم لين. وفي العناوين والروابط اضغط مطولًا.</p>'}</div></div>`+
- Object.keys(PART).map(p=>`<h2>${tw(...PART[p])}</h2><div class="home">${CH.filter(c=>c.p===p).map(c=>`<a href="#c-${c.id}"><span class="nm">${tw(c.en,c.ar)}</span></a>`).join('')}</div>`).join('');
- window.drawInstall&&drawInstall();
+ Object.keys(PART).map(p=>`<h2>${tw(...PART[p])}</h2><div class="home">${CH.filter(c=>c.p===p).map(c=>`<a href="#c-${c.id}"><span class="nm">${tw(c.en,c.ar)}</span></a>`).join('')}</div>`).join('')+'<p id="visits" hidden></p>';
+ window.drawInstall&&drawInstall();window.drawVisits&&drawVisits();
 }
 function results(q){
  const me=++tick,w=wds(q);drawNav('');document.body.dataset.page='search';
@@ -156,6 +156,7 @@ function about(){
  <h2>English and Arabic</h2><p>${num(r)} issues have a short ruling in both languages. An AI, Claude, wrote these for two earlier compendiums, and each links to its reference there. The other issues give the question in both languages, then the passages in Arabic. "English translation" uses your browser's own translator or Google Translate. Machine translation of fiqh makes mistakes.</p>
  <h2>What was left out</h2><p>${B.filter(b=>b[5]).length} modern books, and pages of modern editors' introductions, are under copyright. Their questions are listed with a link, without the text. Some authors' names were wrong on the original sites and have been corrected here.</p>
  <h2>Lane's Lexicon</h2><p>A program matched the words to Edward Lane's Arabic-English Lexicon, so some open the wrong entry. Names and small grammar words get a short note not written by Lane. Lane's text comes from the GPL-licensed Mujamalat dictionary data.</p>
+ <h2>Visitor count</h2><p>The number on the main page counts each device once, using GoatCounter. It uses no cookies and collects nothing that names you.</p>
  <p><b>These are study notes, not fatwas. Ask a qualified scholar before acting on them.</b></p>`}${st.lang==='en'?'':`<div lang="ar"><h2>مصدر النصوص</h2><p>النصوص وعناوينها الإنجليزية وتقسيمها مأخوذة من أربعة مواقع جمعها «عبد من عباد الله»: ${[...SK].map(s=>`<a target="_blank" rel="noopener" href="${SITE[s]}">${SCH[s][1]}</a>`).join('، ')}. وجُمعت هنا تحت أبواب واحدة، وكل نص مربوط بصفحته في كتاب أونلاين.</p><h2>المقارنة بين المذاهب</h2><p>اختار برنامج حاسوبي أقرب النصوص إلى كل مسألة في كل مذهب، ولم يراجعها عالم، فقد يكون النص بعيدًا عن المسألة أو حاكيًا قول مذهب آخر. فاقرأ النص وراجع الكتاب.</p><h2>الخلاصات</h2><p>في ${num(r)} مسألة خلاصة باللغتين كتبها الذكاء الاصطناعي في موسوعتين سابقتين، وكل خلاصة مربوطة بمرجعها هناك.</p><h2>ما لم يُنقل</h2><p>الكتب المعاصرة ومقدمات المحققين محفوظة الحقوق، فاكتفي بروابطها.</p><p><b>هذه مادة للدراسة وليست فتاوى، فاسأل أهل العلم قبل العمل بها.</b></p></div>`}</div>`;
 }
 /* translation: the browser's own translator where there is one, otherwise Google Translate */
