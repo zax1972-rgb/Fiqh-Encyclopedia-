@@ -251,3 +251,7 @@ progress{accent-color:var(--rub);width:100%}.swh{display:none}
 }
 .bab>summary>span>span{display:block}.bab>summary>span{flex:1}.bab>summary [lang=ar]{text-align:start}
 .mas{overflow:clip}.swipe .cell h4,.brw .cell h4{position:sticky;top:66px;z-index:2}.brw{border:1px solid var(--rule)}
+/* the school bar sticks under the page header, whatever its height; on phones the columns swipe, so it stays in place */
+.swipe .cell h4,.brw .cell h4{top:var(--hh,66px)}
+@media (max-width:640px){#wrap .cell h4{position:static}}
+@media (max-width:420px){.brand small{display:none}}

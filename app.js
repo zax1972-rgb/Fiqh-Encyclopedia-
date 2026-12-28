@@ -190,6 +190,7 @@ document.addEventListener('click',e=>{
  else if(d.dm){const [i,a]=d.dm.split('|').map(Number);b.outerHTML=dl(BR['g'+i],i,a)}
 });
 let qt=0;$('#q').oninput=e=>{clearTimeout(qt);const v=e.target.value.trim();qt=setTimeout(()=>{if(v.length<2){if(location.hash.startsWith('#q='))history.replaceState(null,'','#home'),route();return}history[location.hash.startsWith('#q=')?'replaceState':'pushState'](null,'','#q='+encodeURIComponent(v));results(v);$('#q').value=e.target.value},250)};
+new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px')).observe($('#top'));
 addEventListener('hashchange',()=>route());addEventListener('popstate',()=>{if(location.hash.startsWith('#q='))route()});
 chrome();
 fetch('data/toc.json?v='+VER).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
