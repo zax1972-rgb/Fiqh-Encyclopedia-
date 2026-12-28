@@ -7,7 +7,7 @@ The passages, their English questions and their sub-chapters come from four webs
 [Hanafi](https://hanafi-fiqh.pages.dev/), [Maliki](https://maliki-fiqh.pages.dev/), [Shafi'i](https://shafii-fiqh.pages.dev/), [Hanbali](https://hanbali-fiqh.pages.dev/). Each passage links to its page on ketabonline.com.
 
 - 1,761 issues were matched across the schools by a computer program. No scholar has checked the matching.
-- 361 issues have short rulings in English and Arabic. An AI, Claude, wrote them for two earlier compendiums, and each links to its reference there.
+- 365 issues have short rulings in English and Arabic. An AI, Claude, wrote them for two earlier compendiums, and each links to its reference there.
 - Modern books under copyright, and modern editors' introductions, are listed with links only.
 
 These are study notes, not fatwas.
