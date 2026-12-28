@@ -34,6 +34,24 @@ const body=(s)=>{const a=cut(s);return a<1?txt(s):`${txt(s.slice(0,a))}<span cla
 const head=e=>{const m=e[1].match(/^[\u0621-\u0655\u0670\u0671 ]+/);return (m&&m[0].trim())||e[0]};
 const xbtn='<button class="lx" data-close aria-label="Close">×</button>';
 function shell(w,h){box.innerHTML=`<header><b lang="ar">${esc(w)}</b><span>Lane's Lexicon</span>${para?'<button class="lcopy" data-copy>Copy text</button>':''}${xbtn}</header><div class="lbody" tabindex="0">${h}</div>`;box.hidden=back.hidden=false}
+// Core ruling words whose usual fiqh meaning is not what Lane's entry opens with. Shown above Lane's own entry
+const FQ={};
+for(const [m,w] of [
+ ['Obligatory. The Hanafis place it a level below fard; the other schools mostly use the two words alike.','واجب واجبة واجبا واجبات الواجبات'],
+ ['To be obligatory; to be due.','وجب يجب تجب وجبت يجبان وجبا'],
+ ['Being obligatory; obligation.','وجوب وجوبا وجوبه وجوبها'],
+ ['An obligatory act; what must be done. In inheritance, a fixed share.','فرض فرضا فريضة فرضه فرضها فروض فرائض'],
+ ['Recommended: rewarded if done, with no sin if left.','مندوب مندوبا مندوبة مستحب مستحبا مستحبة مستحبات مندوبات'],
+ ['To be recommended.','يستحب تستحب يندب'],
+ ['Disliked in law. For the Hanafis it can also mean close to forbidden.','مكروه مكروها مكروهة مكروهات'],
+ ['To be disliked in law.','يكره تكره'],
+ ['Allowed; also, legally valid.','جائز جائزا جائزة'],
+ ['To be allowed; to be legally valid.','يجوز تجوز جاز جازت يجز'],
+ ['The call to prayer.','أذان اذان أذانا الاذان'],
+ ['A pillar: a part without which the act does not count.','ركن ركنا أركان اركان'],
+ ['Impure in law.','نجس نجسا نجسة'],
+ ['Emphasised, as in a sunnah that is strongly stressed.','مؤكدة مؤكد']])for(const x of w.split(' '))FQ[x]=m;
+const fiqh=k=>{for(const p of ['','و','ف','ال','وال','فال','بال','كال','لل','ولل','فلل','ب','ل','ك','وب','ول','فب','فل'])if(k.startsWith(p)&&Object.hasOwn(FQ,k.slice(p.length)))return FQ[k.slice(p.length)];return ''};
 const slot=s=>{let q=0;for(const c of s)q=(q*31+c.charCodeAt(0))%65521;return q};
 function forms(w){
  const o=new Set(),add=x=>{if(x.length>1&&x!==w)o.add(x)},sp=x=>{add(x);if(/ى$/.test(x))add(x.slice(0,-1)+'ي');if(/ي$/.test(x))add(x.slice(0,-1)+'ى');if(/ه$/.test(x))add(x.slice(0,-1)+'ة');if(/^ا/.test(x)){add('أ'+x.slice(1));add('إ'+x.slice(1))}if(/^[أإآ]/.test(x))add('ا'+x.slice(1))};
@@ -48,13 +66,14 @@ async function look(w,pick=0){
  let v=X[k];
  if(v===undefined){try{for(const y of forms(k)){const Y=await load('w'+slot(y)%I.n);if(Y[y]!==undefined){v=Y[y];break}}}catch(e){}if(last!==me)return}
  if(v===undefined)h='<p class="ln">No entry was found for this word in this copy of Lane\'s Lexicon.</p>';
- else if(typeof v==='number')h=`<p class="lg">${esc(I.notes[v])}</p><p class="ln">This is a name, a sign or a small grammar word, so this short note is given in place of a Lane entry.</p>`;
+ else if(typeof v==='number')h=`<p class="lg">${esc(I.notes[v])}</p><p class="ln">This short note was added by this site, because Lane's Lexicon has no clear entry for this word.</p>`;
  else{
   const [ri,ei,ap]=v[pick],root=I.roots[ri];let E;
   try{E=(await load(I.file[ri]))[root]}catch(e){if(last===me)shell(w,'<p class="ln">This entry could not be loaded. Check your internet connection and try again.</p>');return}
-  const e=E[ei],g=gist(e[1]);
+  const e=E[ei],fm=fiqh(k),g=fm?'':gist(e[1]);
   const alt=v.map((x,i)=>i===pick?'':`<button data-alt="${i}"><span lang="ar">${[...I.roots[x[0]]].join(' ')}</span></button>`).join('');
   h=`<p class="lr">Root <b lang="ar">${[...root].join(' ')}</b>${alt?` <span class="la2">or perhaps ${alt}</span>`:''}</p>${g?`<p class="lg">${esc(g)}</p>`:''}`+
+   (fm?`<p class="lg">${esc(fm)}</p><p class="ln">This is the meaning in fiqh, added by this site. Lane's own entry is below and gives the word's other meanings.</p>`:'')+
    `<article class="le"><h4 lang="ar">${esc(head(e))}</h4>${ap===1?'<p class="ln">Lane has no separate heading for this form, so this is the entry for the verb it comes from.</p>':ap?'<p class="ln">No heading matched this exact form. This is an entry from the same root; the others are listed below.</p>':''}<p>${body(e[1])}</p></article>`+
    (E.length>1?`<h5>Other words from this root</h5>${E.map((o,i)=>i===ei?'':`<details class="lo" data-i="${i}"><summary><span lang="ar">${esc(head(o).slice(0,46))}</span><small>${esc(gist(o[1]).slice(0,70))}</small></summary><p></p></details>`).join('')}`:'');
   box._E=E;

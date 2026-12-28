@@ -256,3 +256,6 @@ progress{accent-color:var(--rub);width:100%}.swh{display:none}
 @media (max-width:640px){#wrap .cell h4{position:static}}
 @media (max-width:420px){.brand small{display:none}}
 #visits{text-align:center;margin:36px 0 8px;color:var(--soft)}#visits [lang=ar]{display:inline}
+/* the lexicon opens in the middle of the screen */
+#lex{inset:0;margin:auto;width:calc(100% - 28px);height:fit-content;max-height:min(76vh,720px);border:2px solid var(--gold);border-radius:18px;box-shadow:0 12px 50px #0008}
+@supports (height:1dvh){#lex{max-height:min(76dvh,720px)}}
